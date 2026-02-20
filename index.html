@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavani Kollamoram | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+html { scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 50%, #f8fafc 100%);
+  color:#1e293b;
+  min-height:100vh;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:0 20px;
+}
+
+section{
+  padding:80px 0;
+}
+
+.section-box{
+  background:white;
+  padding:60px 40px;
+  border-radius:16px;
+  border:1px solid #e2e8f0;
+  margin-bottom:60px;
+  box-shadow:0 4px 15px rgba(37, 99, 235, 0.08);
+  transition:all 0.3s ease;
+}
+
+.section-box:hover {
+  box-shadow:0 8px 25px rgba(37, 99, 235, 0.15);
+  transform:translateY(-2px);
+}
+
+h2{
+  font-size:28px;
+  background:linear-gradient(135deg, #2563eb, #0ea5e9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:40px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  width:100%;
+  background:linear-gradient(135deg, #ffffff, #f8fafc);
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  z-index:1000;
+  backdrop-filter:blur(10px);
+}
+
+.nav-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:70px;
+}
+
+.logo{
+  font-weight:700;
+  font-size:20px;
+  background:linear-gradient(135deg, #2563eb, #0ea5e9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-0.5px;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+  margin:0;
+  padding:0;
+}
+
+nav a{
+  text-decoration:none;
+  color:#334155;
+  font-weight:500;
+  transition:all 0.3s ease;
+  position:relative;
+}
+
+nav a::after {
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:2px;
+  background:linear-gradient(135deg, #2563eb, #0ea5e9);
+  transition:width 0.3s ease;
+}
+
+nav a:hover{
+  color:#2563eb;
+}
+
+nav a:hover::after {
+  width:100%;
+}
+
+/* HERO */
+
+.hero{
+  padding-top:120px;
+}
+
+.hero-box{
+  background:linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #06b6d4 100%);
+  color:white;
+  padding:80px 60px;
+  border-radius:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 15px 40px rgba(37, 99, 235, 0.25);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-box::before {
+  content:'';
+  position:absolute;
+  top:-50%;
+  right:-50%;
+  width:500px;
+  height:500px;
+  background:rgba(255,255,255, 0.1);
+  border-radius:50%;
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+
+.hero-text{
+  max-width:60%;
+  position:relative;
+  z-index:2;
+}
+
+.hero-text h1{
+  font-size:48px;
+  margin:10px 0 20px 0;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+
+.hero-buttons a{
+  display:inline-block;
+  margin-right:15px;
+  padding:12px 24px;
+  background:white;
+  color:#2563eb;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  transition:all 0.3s ease;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(255,255,255, 0.2);
+}
+
+.hero-buttons a::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255, 0.2);
+  transition:left 0.3s ease;
+}
+
+.hero-buttons a:hover{
+  background:#e0e7ff;
+  transform:translateY(-3px);
+  box-shadow:0 6px 20px rgba(255,255,255, 0.3);
+}
+
+.hero img{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center 30%;
+  border:5px solid white;
+  position:relative;
+  z-index:2;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+@keyframes subtle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ABOUT */
+.about p{
+  line-height:1.8;
+  margin-bottom:15px;
+  font-size:16px;
+  color:#475569;
+}
+
+/* SKILLS */
+
+.skills-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.skill{
+  padding:12px 20px;
+  background:linear-gradient(135deg, #f0f9ff, #f0f4ff);
+  border:1.5px solid #bfdbfe;
+  border-radius:25px;
+  font-size:14px;
+  font-weight:500;
+  color:#1e40af;
+  transition:all 0.3s ease;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+.skill::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg, #2563eb, #0ea5e9);
+  z-index:-1;
+  transition:left 0.3s ease;
+}
+
+.skill:hover{
+  color:white;
+  border-color:#2563eb;
+  transform:translateY(-3px);
+  box-shadow:0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+/* PROJECTS */
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.project-card{
+  background:white;
+  border-radius:15px;
+  border:1px solid #e2e8f0;
+  overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position:relative;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.project-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg, #2563eb, #0ea5e9);
+  transition:left 0.4s ease;
+  z-index:10;
+}
+
+.project-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 15px 40px rgba(37, 99, 235, 0.2);
+  border-color:#bfdbfe;
+}
+
+.project-card:hover::before {
+  left:0;
+}
+
+.project-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  transition:transform 0.4s ease;
+}
+
+.project-card:hover img {
+  transform:scale(1.08);
+}
+
+.project-content{
+  padding:25px;
+}
+
+.project-content h3 {
+  font-size:18px;
+  margin:0 0 10px 0;
+  color:#1e293b;
+  font-weight:600;
+}
+
+.project-content p {
+  line-height:1.6;
+  color:#475569;
+  margin-bottom:15px;
+  font-size:14px;
+}
+
+.tags span{
+  background:linear-gradient(135deg, #e0e7ff, #dbeafe);
+  color:#2563eb;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:13px;
+  margin-right:8px;
+  font-weight:500;
+  display:inline-block;
+  transition:all 0.3s ease;
+}
+
+.project-content a {
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:600;
+  transition:all 0.3s ease;
+  position:relative;
+  display:inline-block;
+  margin-top:10px;
+}
+
+.project-content a::after {
+  content:'→';
+  margin-left:5px;
+  transition:transform 0.3s ease;
+}
+
+.project-content a:hover {
+  color:#0ea5e9;
+}
+
+.project-content a:hover::after {
+  transform:translateX(5px);
+}
+
+/* EDUCATION */
+
+.edu-item{
+  margin-bottom:30px;
+  padding:20px 25px;
+  background:linear-gradient(135deg, #f0f9ff, #f8fafc);
+  border-radius:12px;
+  border-left:4px solid #2563eb;
+  transition:all 0.3s ease;
+}
+
+.edu-item:hover {
+  box-shadow:0 5px 15px rgba(37, 99, 235, 0.1);
+  transform:translateX(5px);
+}
+
+.edu-item h3{
+  margin:0;
+  font-size:18px;
+  color:#1e293b;
+  font-weight:600;
+}
+
+.edu-item p{
+  margin:8px 0;
+  color:#475569;
+  font-size:14px;
+}
+
+/* EXPERIENCE */
+
+.exp-card {
+  background:linear-gradient(135deg, #f0f9ff, #f8fafc);
+  padding:30px;
+  border-radius:15px;
+  border:1px solid #bfdbfe;
+  border-left:4px solid #2563eb;
+  transition:all 0.3s ease;
+  position:relative;
+}
+
+.exp-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  right:0;
+  width:150px;
+  height:150px;
+  background:radial-gradient(circle, rgba(37, 99, 235, 0.08), transparent);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.exp-card:hover {
+  box-shadow:0 10px 30px rgba(37, 99, 235, 0.15);
+  transform:translateY(-5px);
+  border-left-width:6px;
+}
+
+.exp-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  position:relative;
+  z-index:1;
+}
+
+.exp-header h3 {
+  margin:0;
+  font-size:20px;
+  font-weight:600;
+  color:#1e293b;
+}
+
+.duration {
+  margin:5px 0 0 0;
+  color:#64748b;
+  font-size:14px;
+}
+
+.exp-badge {
+  background:linear-gradient(135deg, #2563eb, #0ea5e9);
+  color:white;
+  padding:8px 16px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  box-shadow:0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.exp-details {
+  padding-left:18px;
+  line-height:1.8;
+  color:#334155;
+  list-style-position:inside;
+  position:relative;
+  z-index:1;
+}
+
+.exp-details li {
+  margin-bottom:12px;
+}
+
+/* CONTACT */
+
+.contact-links a{
+  display:inline-block;
+  margin-right:15px;
+  padding:12px 28px;
+  background:linear-gradient(135deg, #2563eb, #0ea5e9);
+  color:white;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  transition:all 0.3s ease;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.contact-links a::before {
+  content:'';
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:0;
+  height:0;
+  background:rgba(255,255,255, 0.2);
+  border-radius:50%;
+  transform:translate(-50%, -50%);
+  transition:width 0.6s, height 0.6s;
+}
+
+.contact-links a:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.contact-links a:hover::before {
+  width:300px;
+  height:300px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+  .hero-box{
+    flex-direction:column;
+    text-align:center;
+    padding:50px 30px;
+  }
+  .hero-text{
+    max-width:100%;
+  }
+  .hero img{
+    margin-top:30px;
+  }
+  .hero-text h1 {
+    font-size:32px;
+  }
+}
+
+footer{
+  text-align:center;
+  padding:30px 20px;
+  color:#64748b;
+  font-size:14px;
+  background:linear-gradient(135deg, #f8fafc, #f0f9ff);
+  border-top:1px solid #e2e8f0;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-content">
+    <div class="logo">Pavani Kollamoram</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero container">
+  <div class="hero-box">
+    <div class="hero-text">
+      <p>Hi, I'm</p>
+      <h1>Pavani Kollamoram</h1>
+
+      <div class="hero-buttons">
+        <a href="https://github.com/kollamorampavani" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/pavanireddyfde" target="_blank">LinkedIn</a>
+        <a href="https://leetcode.com/u/kollamoram-pavani/" target="_blank">LeetCode</a>
+      </div>
+    </div>
+    <img src="photo.jpeg" alt="Profile Photo">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container section-box about">
+  <h2><i data-lucide="user"></i> About Me</h2>
+  <p>
+    I am a Computer Science Engineering undergraduate and former Amazon SDE Intern 
+    with a strong foundation in Data Structures & Algorithms and full-stack development.
+  </p>
+  <p>
+    Experienced in building scalable web applications using Java, React, Node.js, 
+    MySQL, and AWS, with hands-on exposure to production-level development practices.
+  </p>
+  <p>
+    Passionate about solving complex problems, writing clean and efficient code, 
+    and continuously improving my technical expertise to build reliable software systems.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="container section-box">
+  <h2><i data-lucide="cpu"></i> Skills</h2>
+  <div class="skills-grid">
+    <div class="skill">Java (DSA)</div>
+    <div class="skill">React</div>
+    <div class="skill">Node.js</div>
+    <div class="skill">MySQL</div>
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Git & GitHub</div>
+    <div class="skill">Python</div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container section-box">
+  <h2><i data-lucide="folder"></i> Projects</h2>
+
+  <div class="project-grid">
+
+    <div class="project-card">
+      <img src="assignment2.png" alt="">
+      <div class="project-content">
+        <h3>Student Assignment Dashboard</h3>
+        <p>Web application to manage assignments and track submissions efficiently.</p>
+        <div class="tags">
+          <span>React</span>
+          <span>Node.js</span>
+          <span>MySQL</span>
+        </div>
+        <br>
+        <a href="https://github.com/kollamorampavani/student-assignment-dashboard" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="Home-Workout-Planner-Android-app-Banner-1.png" alt="">
+      <div class="project-content">
+        <h3>Home Workout Planner</h3>
+        <p>Workout planning application to track exercises and daily routines.</p>
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="container section-box">
+  <h2><i data-lucide="graduation-cap"></i> Education</h2>
+
+  <div class="edu-item">
+    <h3>Bachelor of Technology — Computer Science Engineering</h3>
+    <p>Jawaharlal Nehru Technological University Anantapur (JNTUA)</p>
+    <p>• CGPA: 8.5</p>
+  </div>
+
+  <div class="edu-item">
+    <h3>Intermediate — MPC</h3>
+    <p>Sri Chaitanya Junior College, Tirupati</p>
+    <p>2021 - 2023 • Percentage: 96%</p>
+  </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="container section-box">
+  <h2><i data-lucide="briefcase"></i> Experience</h2>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <h3>Amazon – SDE Intern</h3>
+        <p class="duration">April 2025 – June 2025 • 2 Months</p>
+      </div>
+      <span class="exp-badge">Internship</span>
+    </div>
+
+    <ul class="exp-details">
+      <li>Worked on multi-region deployments using <strong>AWS CDK</strong>, <strong>TypeScript</strong>, and <strong>CloudFormation</strong>.</li>
+      <li>Utilized <strong>Amazon S3</strong>, <strong>IAM</strong>, and <strong>Git</strong> to build and manage cloud-based infrastructure solutions.</li>
+      <li>Contributed to migration of internal services across AWS regions ensuring high availability and scalability.</li>
+      <li>Collaborated with senior engineers to troubleshoot and resolve region-specific deployment challenges.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container section-box">
+  <h2><i data-lucide="mail"></i> Contact</h2>
+  <div class="contact-links">
+    <a href="mailto:yourmail@gmail.com">Email Me</a>
+    <a href="https://github.com/kollamorampavani" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/pavanireddyfde" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Pavani Kollamoram
+</footer>
+
+<script>
+lucide.createIcons();
+</script>
+
+</body>
+</html>
